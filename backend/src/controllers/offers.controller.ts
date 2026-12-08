@@ -7,7 +7,7 @@ export class OfferController {
     try {
       const { name, discountPercentage } = req.body;
 
-      // Validar que name sea string y no venga vacio al quitar espacios
+      //Validar que name sea string y no venga vacio al quitar espacios
       if (typeof name !== "string") {
         return res.status(400).json({ message: "El nombre es obligatorio" });
       }
@@ -16,7 +16,7 @@ export class OfferController {
         return res.status(400).json({ message: "El nombre debe tener entre 1 y 255 caracteres" });
       }
 
-      // Validar que discountPercentage sea entero entre 1 y 100
+      //Validar que discountPercentage sea entero entre 1 y 100
       if (
         typeof discountPercentage !== "number" ||
         !Number.isInteger(discountPercentage) ||
@@ -26,7 +26,7 @@ export class OfferController {
         return res.status(400).json({ message: "El porcentaje debe ser un entero entre 1 y 100" });
       }
 
-      // Reintentar hasta 5 veces si llega a chocar el codigo de 6 digitos
+      //reintentar hasta 5 veces si llega a chocar el codigo de 6 digitos
       for (let i = 0; i < 5; i++) {
         try {
           const code = generateSixDigitCode();
