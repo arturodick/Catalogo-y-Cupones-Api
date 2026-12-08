@@ -96,7 +96,7 @@ useEffect(() => {
           isLoading={isLoading}
           onPageChange={changePage}
         />
-        <section className="mt-10">
+        <section className="mt-8">
   <h2 className="mb-4 text-2xl font-bold">Cupones disponibles</h2>
 
   {offers.length === 0 ? (
