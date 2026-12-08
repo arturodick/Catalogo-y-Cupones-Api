@@ -6,6 +6,7 @@ import { Footer } from './components/organisms/Footer'
 import { Header } from './components/organisms/Header'
 import { ProductContainer } from './features/products/components/ProductContainer'
 import { getProducts } from './features/products/services/products.service'
+import { getOffers } from './features/offers/services/offers.service'
 import type { ProductsResponse } from './features/products/types'
 
 const pageSize = 10
@@ -42,6 +43,20 @@ function App() {
       ignoreResult = true
     }
   }, [page])
+
+  const [offers, setOffers] = useState<any[]>([])
+
+useEffect(() => {
+  async function loadOffers() {
+    try {
+      const data = await getOffers()
+      setOffers(data)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+  loadOffers()
+}, [])
 
   function changePage(nextPage: number) {
     setIsLoading(true)
@@ -81,6 +96,21 @@ function App() {
           isLoading={isLoading}
           onPageChange={changePage}
         />
+        <section className="mt-10">
+  <h2 className="mb-4 text-2xl font-bold">Cupones disponibles</h2>
+
+  {offers.length === 0 ? (
+    <p>No hay cupones disponibles</p>
+  ) : (
+    <ul className="list-disc pl-5 space-y-2">
+      {offers.map((offer) => (
+        <li key={offer.id}>
+          <strong>{offer.name}</strong> - Código: {offer.code} ({offer.discountPercentage}% de descuento)
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
       </main>
       <Footer />
     </div>

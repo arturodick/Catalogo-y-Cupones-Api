@@ -1,0 +1,45 @@
+import { DataTypes, type Model } from "sequelize";
+import sequelizeConnection from "../conf/sequelize.connection.ts";
+
+const sequelize = sequelizeConnection.getSequelize();
+interface OfferI extends Model {
+  id: number;
+  name: string;
+  code: string;
+  discountPercentage: number;
+  isUsed: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+const Offer = sequelize.define<OfferI>(
+  "Offer",
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      allowNull: false,
+      autoIncrement: true,
+    },
+    name: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+    },
+    code: {
+      type: DataTypes.STRING(6),
+      allowNull: false,
+      unique: true,
+    },
+    discountPercentage: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    isUsed: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
+  },
+  { timestamps: true }
+);
+
+export default Offer;
